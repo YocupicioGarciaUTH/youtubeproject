@@ -1,0 +1,18 @@
+{% extends 'videos/base.html' %}
+{% block content %}
+{% if video %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="ratio ratio-16x9 mb-3">
+            <iframe src="https://www.youtube.com/embed/{{ video_id }}" allowfullscreen></iframe>
+        </div>
+        <h2>{{ video.snippet.title }}</h2>
+        <form method="POST" class="my-3">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success">💾 Guardar en Biblioteca</button>
+        </form>
+        <p>{{ video.snippet.description|linebreaks }}</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

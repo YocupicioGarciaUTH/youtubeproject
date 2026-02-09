@@ -1,0 +1,19 @@
+{% extends 'videos/base.html' %}
+{% block content %}
+<h2>📁 Mi Biblioteca Local</h2>
+<div class="row mt-3">
+    {% for video in videos %}
+    <div class="col-md-3 mb-4">
+        <div class="card h-100">
+            <img src="{{ video.thumbnail_url }}" class="card-img-top">
+            <div class="card-body">
+                <h6 class="card-title">{{ video.titulo }}</h6>
+                <a href="{% url 'detalle_video' video.youtube_id %}" class="btn btn-sm btn-primary w-100">Ver</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No tienes videos guardados.</p>
+    {% endfor %}
+</div>
+{% endblock %}
